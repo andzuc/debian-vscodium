@@ -7,5 +7,6 @@ docker run -it \
        --env="DISPLAY" \
        --mount "type=volume,source=vscodium_config,target=/home/vscodium" \
        --mount "type=bind,source=${HOME}/.Xauthority,target=/home/vscodium/.Xauthority,readonly" \
+       --mount "type=bind,source=${HOME}/dev,target=/home/vscodium/dev" \
        andzuc/debian-vscodium:1.143.17232 \
        "$@"
