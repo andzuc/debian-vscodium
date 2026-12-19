@@ -29,7 +29,7 @@ gh_source() {
   if [ -n "${SOURCE_TOKEN}" ]; then
     GH_TOKEN="${SOURCE_TOKEN}" gh api "$@"
   else
-    GH_TOKEN="" gh api "$@"
+    gh api "$@"
   fi
 }
 
