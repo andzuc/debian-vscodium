@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+API_URL="https://api.github.com/repos/VSCodium/vscodium/releases/latest"
+
+# Opzione 1: con jq (consigliata)
+if command -v jq >/dev/null 2>&1; then
+  VERSION="$(curl -fsSL -H "Accept: application/vnd.github+json" "${API_URL}" | jq -r '.tag_name // empty')"
+else
+  # Opzione 2: fallback con python3 senza dipendenze esterne
+  VERSION="$(curl -fsSL -H "Accept: application/vnd.github+json" "${API_URL}" \
+    | python3 -c 'import json, sys; data = json.load(sys.stdin); print(data.get("tag_name", ""))')"
+fi
+
+if [[ -z "${VERSION}" ]]; then
+  echo "Errore: impossibile determinare la versione di VSCodium." >&2
+  exit 1
+fi
+
+printf '%s\n' "${VERSION}"
