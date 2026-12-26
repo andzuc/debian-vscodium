@@ -1,4 +1,4 @@
-name: build-image
+name: Build Image
 on:
   push:
     tags:
@@ -8,24 +8,23 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     outputs:
-      major: ${{ steps.decode.outputs.major }}
-      minor: ${{ steps.decode.outputs.minor }}
-      alpine-version: ${{ steps.decode.outputs.alpine-version }}
+      codium-version: ${{ steps.decode.outputs.codium-version }}
+      image-version: ${{ steps.decode.outputs.image-version }}
       is-valid: ${{ steps.decode.outputs.is-valid }}
     steps:
       - name: Tag decoding and validation
         id: decode
         run: |
           TAG="${{ github.ref_name }}"
-          TAG_PATTERN='^([0-9]+(\.[0-9]+)+)-([a-zA-Z0-9._-]+/[a-zA-Z0-9._-]+-[0-9]+(\.[0-9]+)+)$'
+          TAG_PATTERN='^([0-9]+(\.[0-9]+)*)-debian-([0-9]+(\.[0-9]+)*)$'
           echo "Tag received: $TAG"
           if [[ $TAG =~ $TAG_PATTERN ]]; then
             echo "codium-version=${BASH_REMATCH[1]}" >> $GITHUB_OUTPUT
-            echo "basefrom=${BASH_REMATCH[2]}" >> $GITHUB_OUTPUT
+            echo "image-version=${BASH_REMATCH[2]}" >> $GITHUB_OUTPUT
             echo "is-valid=true" >> $GITHUB_OUTPUT
           else
             echo "is-valid=false" >> $GITHUB_OUTPUT
-            echo "::error::Tag '$TAG' does not match the pattern "
+            echo "::error::Tag '$TAG' does not match the pattern: $TAG_PATTERN "
             exit 1
           fi
   build-image:
@@ -39,8 +38,7 @@ jobs:
         id: version
         run: |
           echo "VSCodium version: ${{ needs.validate.outputs.codium-version }}"
-          echo "Base image:       ${{ needs.validate.outputs.basefrom }}"
-          echo "value=${${{ needs.validate.outputs.codium-version }}-${{ needs.validate.outputs.basefrom }}//\//-}" >> $GITHUB_OUTPUT
+          echo "value=${{ needs.validate.outputs.codium-version }}-debian-${{ needs.validate.outputs.image-version }}" >> $GITHUB_OUTPUT
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
       - name: Set up Docker Buildx
@@ -66,7 +64,6 @@ jobs:
         with:
           context: "{{defaultContext}}:context"
           build-args: |
-            BASEFROM=${{ needs.validate.outputs.distro-version }}
             CODIUM_VERSION=${{ needs.validate.outputs.codium-version }}
           push: true
           platforms: linux/amd64
