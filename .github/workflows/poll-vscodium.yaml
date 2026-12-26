@@ -1,8 +1,8 @@
-name: Sync tags from Repo A
+name: Sync tags from Repo Source
 
 on:
-  schedule:
-    - cron: '0 * * * *'
+  # schedule:
+  #   - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -17,7 +17,7 @@ jobs:
   sync-tags:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repo B
+      - name: Checkout Repo Target
         uses: actions/checkout@v4
       - name: Run sync script
         env:
