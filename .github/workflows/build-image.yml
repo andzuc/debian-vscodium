@@ -16,7 +16,7 @@ jobs:
         id: decode
         run: |
           TAG="${{ github.ref_name }}"
-          TAG_PATTERN='^([0-9]+(\.[0-9]+)*)-debian-([0-9]+(\.[0-9]+)*)$'
+          TAG_PATTERN='^([0-9]+(\.[0-9]+)*)-([0-9]+(\.[0-9]+)*)-debian$'
           echo "Tag received: $TAG"
           if [[ $TAG =~ $TAG_PATTERN ]]; then
             echo "codium-version=${BASH_REMATCH[1]}" >> $GITHUB_OUTPUT
@@ -38,7 +38,7 @@ jobs:
         id: version
         run: |
           echo "VSCodium version: ${{ needs.validate.outputs.codium-version }}"
-          echo "value=${{ needs.validate.outputs.codium-version }}-debian-${{ needs.validate.outputs.image-version }}" >> $GITHUB_OUTPUT
+          echo "value=${{ needs.validate.outputs.codium-version }}-${{ needs.validate.outputs.image-version }}-debian" >> $GITHUB_OUTPUT
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
       - name: Set up Docker Buildx
