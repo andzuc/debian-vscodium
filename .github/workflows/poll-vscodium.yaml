@@ -27,5 +27,5 @@ jobs:
           TARGET_REPO: ${{ github.event.repository.name }}
           SOURCE_TOKEN: ${{ secrets.REPO_A_READ_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          DRY_RUN: ${{ inputs.dry_run }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
         run: ./bin/sync-tags.sh
