@@ -1,4 +1,4 @@
-name: Sync tags from Repo Source
+name: Sync tags
 
 on:
   # schedule:
@@ -17,7 +17,7 @@ jobs:
   sync-tags:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repo Target
+      - name: Checkout Repo
         uses: actions/checkout@v4
       - name: Run sync script
         env:
