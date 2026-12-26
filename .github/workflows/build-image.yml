@@ -20,7 +20,7 @@ jobs:
           echo "Tag received: $TAG"
           if [[ $TAG =~ $TAG_PATTERN ]]; then
             echo "codium-version=${BASH_REMATCH[1]}" >> $GITHUB_OUTPUT
-            echo "image-version=${BASH_REMATCH[2]}" >> $GITHUB_OUTPUT
+            echo "image-version=${BASH_REMATCH[3]}" >> $GITHUB_OUTPUT
             echo "is-valid=true" >> $GITHUB_OUTPUT
           else
             echo "is-valid=false" >> $GITHUB_OUTPUT
