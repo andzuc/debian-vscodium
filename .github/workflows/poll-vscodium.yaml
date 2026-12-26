@@ -2,7 +2,7 @@ name: Sync tags
 
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '44 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:
