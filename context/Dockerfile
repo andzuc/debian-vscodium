@@ -11,22 +11,38 @@ RUN apt-get update \
         ca-certificates \
         curl \
         jq \
+        git \
+        openssh-client \
+        bash-completion \
+        less \
+        nano \
+        unzip \
+        zip \
+        ripgrep \
+        fd-find \
+        fzf \
+        locales \
     && if [ -z "${CODIUM_VERSION}" ]; then \
         CODIUM_VERSION="$(curl -fsSL "https://api.github.com/repos/VSCodium/vscodium/releases/latest" \
             | jq -r '.tag_name')"; \
        fi \
     && test -n "${CODIUM_VERSION}" \
+    && ARCH="$(dpkg --print-architecture)" \
     && curl -fsSL \
-        "https://github.com/VSCodium/vscodium/releases/download/${CODIUM_VERSION}/codium_${CODIUM_VERSION}_amd64.deb" \
+        "https://github.com/VSCodium/vscodium/releases/download/${CODIUM_VERSION}/codium_${CODIUM_VERSION}_${ARCH}.deb" \
         -o /tmp/codium.deb \
     && apt-get install -y --no-install-recommends --no-install-suggests /tmp/codium.deb \
-    && apt-get purge -y curl jq \
+    && sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen \
+    && locale-gen \
     && apt-get autoremove -y \
     && apt-get autoclean \
     && rm -rf \
         /var/lib/apt/lists/* \
         /var/tmp/* \
         /tmp/*
+
+ENV LANG=en_US.UTF-8 \
+    LC_ALL=en_US.UTF-8
 
 RUN useradd -m -s /bin/bash vscodium
 USER vscodium
