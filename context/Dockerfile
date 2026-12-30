@@ -8,6 +8,7 @@ ARG DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
+        gnupg \
         ca-certificates \
         curl \
         jq \
@@ -44,10 +45,12 @@ RUN apt-get update \
 ENV LANG=en_US.UTF-8 \
     LC_ALL=en_US.UTF-8
 
+COPY --chmod=755 assets/entrypoint.sh /usr/local/bin/entrypoint.sh
+
 RUN useradd -m -s /bin/bash vscodium
 USER vscodium
 ENV HOME=/home/vscodium
 WORKDIR ${HOME}
 VOLUME ["${HOME}"]
 
-ENTRYPOINT ["/usr/bin/codium", "--wait", "--no-sandbox", "--verbose"]
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

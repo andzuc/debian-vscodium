@@ -1,5 +1,8 @@
 #!/bin/bash
 
+GPG_EXTRA_SOCKET="$(gpgconf --list-dirs agent-extra-socket)"
+HOST_GNUPG_DIR="${HOME}/.gnupg"
+
 docker run -it \
        --rm \
        --name vscodium \
@@ -8,5 +11,8 @@ docker run -it \
        --mount "type=volume,source=vscodium_config,target=/home/vscodium" \
        --mount "type=bind,source=${HOME}/.Xauthority,target=/home/vscodium/.Xauthority,readonly" \
        --mount "type=bind,source=${HOME}/dev,target=/home/vscodium/dev" \
+       --mount "type=bind,source=${GPG_EXTRA_SOCKET},target=/home/vscodium/.gnupg/S.gpg-agent.extra" \
+       --mount "type=bind,source=${HOST_GNUPG_DIR}/pubring.kbx,target=/home/vscodium/.gnupg/pubring.kbx,readonly" \
+       --mount "type=bind,source=${HOST_GNUPG_DIR}/trustdb.gpg,target=/home/vscodium/.gnupg/trustdb.gpg,readonly" \
        andzuc/vscodium:latest \
        "$@"
