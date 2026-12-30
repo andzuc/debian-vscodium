@@ -7,6 +7,7 @@ docker run -it \
        --rm \
        --name vscodium \
        --net=host \
+       --shm-size=2g \
        --env="DISPLAY" \
        --mount "type=volume,source=vscodium_config,target=/home/vscodium" \
        --mount "type=bind,source=${HOME}/.Xauthority,target=/home/vscodium/.Xauthority,readonly" \

@@ -23,6 +23,8 @@ RUN apt-get update \
         fd-find \
         fzf \
         locales \
+        shfmt \
+        shellcheck \
     && if [ -z "${CODIUM_VERSION}" ]; then \
         CODIUM_VERSION="$(curl -fsSL "https://api.github.com/repos/VSCodium/vscodium/releases/latest" \
             | jq -r '.tag_name')"; \
